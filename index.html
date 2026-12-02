@@ -157,6 +157,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 .slot{margin:14px 0;border:2px dashed #b99a5a;border-radius:12px;padding:18px;text-align:center;color:#7a6440;font-size:.92rem;background:rgba(255,255,255,.45)}
 .slot img{max-width:100%;border-radius:4px;display:block;margin:auto;border:8px solid #fff;border-bottom-width:30px;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(-1.5deg)}
 .slot audio{width:100%}
+.slot.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3);background:#000}
+.slot.yt .alt{display:block;margin-top:8px;font-size:.85rem;color:#7a6440;text-align:center}
+.slot.voice{background:rgba(179,22,28,.06);border-radius:12px;padding:12px}.slot.voice .vlabel{font-weight:600;color:var(--red);margin-bottom:8px;text-align:center}
 .slot.filled{border:0;padding:0;background:none}
 .slot a.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:12px 22px;border-radius:30px;font-weight:600}
 .x{position:absolute;top:8px;right:12px;background:none;font-size:1.8rem;color:#7a6440}
@@ -264,7 +267,7 @@ button{font-family:inherit;cursor:pointer;border:0}
    AUDIOS: {7:"data:audio/mp4;base64,...", 15:"..."}                  */
 const PHOTOS = {2:"p/2.jpg", 4:"p/4.jpg"};
 const SONGS  = {1:"https://music.youtube.com/watch?v=TS5ho6FY5KQ", 8:"https://music.youtube.com/watch?v=OUW3R1nYGPE"};
-const AUDIOS = {7:"https://drive.google.com/file/d/1Y9dw3yAboRCx6uKqHk5HwBEjhc8sEssu/view?usp=sharing", 15:"https://drive.google.com/file/d/1dMweQPC0XE6w-8KWpxH0EZI9jO50pUa8/view?usp=sharing"};
+const AUDIOS = {7:"audio/dia-7.m4a", 15:"audio/dia-15.m4a"};
 const YEAR = 2026;
 
 const D = {
@@ -488,8 +491,8 @@ function openGift(d){
   if(x.poem)h+=`<p class="poem">${x.poem}</p>`;
   if(x.plan)h+=`<p class="plan">${x.plan}</p>`;
   if(x.photo){const u=PHOTOS[d];h+=u?`<div class="slot filled"><img src="${u}" alt=""></div>`:`<div class="slot">📷 Aquí irá una foto de ustedes</div>`}
-  if(x.song){const u=SONGS[d];h+=u?(/^https?:/.test(u)?`<div class="slot filled"><a class="btn" href="${u}" target="_blank" rel="noopener">▶ Escuchar la canción en YouTube Music</a></div>`:`<div class="slot filled"><audio controls src="${u}"></audio></div>`):`<div class="slot">🎵 Aquí irá la canción que Jhorel te dedica</div>`}
-  if(x.audio){const u=AUDIOS[d];h+=u?(/^https?:/.test(u)?`<div class="slot filled"><a class="btn" href="${u}" target="_blank" rel="noopener">🎙️ Escuchar el mensaje de Jhorel</a></div>`:`<div class="slot filled"><audio controls src="${u}"></audio></div>`):`<div class="slot">🎙️ Aquí irá un mensaje de voz de Jhorel</div>`}
+  if(x.song){const u=SONGS[d];const m=u&&u.match(/[?&]v=([\w-]{11})/);h+=m?`<div class="slot filled yt"><iframe src="https://www.youtube.com/embed/${m[1]}?playsinline=1&rel=0" title="Canción" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe><a class="alt" href="${u}" target="_blank" rel="noopener">¿No suena? Ábrela en YouTube Music</a></div>`:(u?`<div class="slot filled"><a class="btn" href="${u}" target="_blank" rel="noopener">▶ Escuchar la canción</a></div>`:`<div class="slot">🎵 Aquí irá la canción que Jhorel te dedica</div>`)}
+  if(x.audio){const u=AUDIOS[d];h+=u?`<div class="slot filled voice"><div class="vlabel">🎙️ Mensaje de voz de Jhorel</div><audio controls preload="metadata" src="${u}"></audio></div>`:`<div class="slot">🎙️ Aquí irá un mensaje de voz de Jhorel</div>`}
   h+=`<div class="sign script">— Jhorel ❤️</div><button class="close-big">Cerrar</button>`;
   const g=document.querySelector(`.gift[data-d="${d}"]`);g.classList.remove('ready');g.classList.add('done');
   setTimeout(()=>{$('#card').innerHTML=h;$('#modal').classList.add('on');
