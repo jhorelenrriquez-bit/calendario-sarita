@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de adviento para Sarita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e9c46a;--red:#b3161c;--cream:#fbf1dc;--ink:#3a2418}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0506;color:var(--cream);font-family:'Lora',Georgia,serif;overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+.script{font-family:'Dancing Script',cursive}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease;padding:20px}
+.screen.hide{opacity:0;pointer-events:none}
+.screen[hidden]{display:none}
+#snowfx{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+.pill{background:linear-gradient(#d6525a,#a8323b);color:#fff;padding:14px 32px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);font-family:'Dancing Script',cursive;font-size:1.55rem;animation:pulse 2s infinite;position:relative;z-index:5}
+.pill.glass{background:rgba(40,30,30,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);font-family:'Lora',serif;font-size:1.05rem;padding:13px 28px}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* ---------- carta ---------- */
+#s-letter{background:radial-gradient(ellipse at 50% 35%,#5a1a24 0%,#2a0b10 55%,#0b0506 100%)}
+#s-letter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,200,120,.18),transparent 45%);pointer-events:none}
+.env-wrap{width:min(86vw,600px,58vh);animation:arrive 1.8s cubic-bezier(.2,.9,.3,1.15) both;position:relative;z-index:2}
+@keyframes arrive{0%{transform:translateY(-120vh) rotate(-18deg) scale(.8)}70%{transform:translateY(14px) rotate(3deg)}100%{transform:none}}
+.env{position:relative;width:100%;aspect-ratio:1.5;cursor:pointer;perspective:900px;transition:transform .6s}
+.env:hover{transform:translateY(-4px) rotate(-1deg)}
+.env .shadow{position:absolute;left:6%;right:6%;bottom:-9%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transition:opacity .8s}
+.env .back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#b8945a,#d9bb83);box-shadow:inset 0 10px 25px rgba(0,0,0,.35);transition:transform 1s cubic-bezier(.5,0,.6,1),opacity 1s}
+.env .paper{position:absolute;left:6%;right:6%;top:7%;height:86%;z-index:2;background:linear-gradient(#fffdf7,#f7ecd4);border-radius:4px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform 1s cubic-bezier(.35,1.15,.45,1)}
+.env .paper::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(120,90,40,.25),transparent)}
+.env .paper b{font-size:clamp(1.2rem,min(5.5vw,4.6vh),2.8rem);line-height:1.1;font-family:'Dancing Script',cursive;color:var(--red)}
+.env .paper span{font-size:clamp(.75rem,min(2.6vw,2.1vh),1.3rem);margin-top:6px}
+.env .pocket{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.15));transition:transform 1s cubic-bezier(.5,0,.6,1),opacity 1s}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,0,.3,1)}
+.env .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,54% 92%,50% 100%,46% 92%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env .flap .out{background:linear-gradient(#c9a764,#e0c48c);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.env .flap .in{background:linear-gradient(#a88449,#c8a96f);transform:rotateX(180deg)}
+.env .seal{position:absolute;left:50%;top:60%;width:58px;height:58px;margin:-34px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef4a4a,#8c0f14 70%);z-index:5;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 -3px 6px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s}
+.env .seal::before,.env .seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;clip-path:polygon(0 0,52% 0,44% 40%,56% 60%,46% 100%,0 100%);transition:transform .5s}
+.env .seal::after{clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,56% 60%,44% 40%)}
+.env.s1 .seal{background:transparent;box-shadow:none;font-size:0}
+.env.s1 .seal::before{transform:translate(-14px,10px) rotate(-25deg);opacity:0;transition:transform .5s,opacity .5s .2s}
+.env.s1 .seal::after{transform:translate(14px,12px) rotate(25deg);opacity:0;transition:transform .5s,opacity .5s .2s}
+.env.s2 .flap{transform:rotateX(180deg)}
+.env.s3 .flap{z-index:1}
+.env.s3 .paper{transform:translateY(-78%)}
+.env.s4 .paper{z-index:6;transform:translateY(-12%) scale(1.22)}
+.env.s4 .back,.env.s4 .pocket,.env.s4 .flap{transform:translateY(80%) rotateX(0);opacity:0}
+.env.s4 .flap{transform:translateY(80%) rotateX(180deg)}
+.env.s4 .shadow{opacity:0}
+.letter-txt{margin-top:min(28px,3vh);text-align:center;max-width:min(92vw,560px);font-size:clamp(.9rem,1.9vh,1.25rem);position:relative;z-index:2}
+.letter-txt p{margin:.2em 0;text-shadow:0 2px 8px #000}
+
+/* ---------- caja ---------- */
+#s-box{background:#240d12;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2px),radial-gradient(ellipse at 50% 40%,#4a1820,#1a080b 70%);background-size:34px 34px,100% 100%}
+#boxsvg{width:min(86vw,640px,78vh);filter:drop-shadow(0 26px 34px rgba(0,0,0,.7));transition:transform 1.2s cubic-bezier(.6,0,.4,1),opacity 1.1s ease;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+#s-box.go #boxsvg{transform:scale(2.8) rotate(4deg);opacity:0}
+#s-box.go .pill{opacity:0}
+#s-box .pill{margin-top:40px;transition:opacity .4s}
+#bow{transform-origin:210px 160px;animation:bowpulse 2.6s ease-in-out infinite}
+@keyframes bowpulse{50%{transform:scale(1.04)}}
+
+/* ---------- escenas 16:9 ---------- */
+.viewport{position:fixed;inset:0;overflow:hidden;background:#0b0506}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,179.17vh);aspect-ratio:1376/768;transform:translate(-50%,-50%);transform-origin:50% 55%}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* puerta */
+#s-door{padding:0}
+#doorstage{transition:transform 1.7s cubic-bezier(.55,0,.35,1)}
+#s-door.zoom #doorstage{transform:translate(-50%,-50%) scale(3.4)}
+.doorhole{position:absolute;left:44.99%;top:36.98%;width:10.32%;height:36.59%;perspective:1400px;background:url(door-inside.jpg) 0 0/100% 100% no-repeat}
+.doorhole::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,240,200,.9),transparent 70%);opacity:0;transition:opacity 1.5s}
+#s-door.go .doorhole::before{opacity:.35}
+#doorleaf{position:absolute;inset:0;transform-origin:100% 50%;transition:transform 1.9s cubic-bezier(.55,.05,.3,1);transform-style:preserve-3d;box-shadow:0 0 0 rgba(0,0,0,0)}
+#doorleaf img{width:100%;height:100%;display:block;object-fit:fill}
+.doorsign{position:absolute;left:14%;right:14%;top:63%;padding:4% 0 5%;background:linear-gradient(#cfa877,#a87d4c);border:1px solid #5a3a1c;border-radius:4px;color:#2a170b;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.doorsign small{display:block;font:600 clamp(5px,.55vw,11px) 'Lora';letter-spacing:.25em}
+.doorsign b{display:block;font:italic 600 clamp(9px,1.25vw,24px)/1 'Playfair Display',serif}
+.doorsign::before{content:'';position:absolute;left:50%;top:-38%;width:40%;height:40%;margin-left:-20%;border:1px solid #3a2414;border-bottom:0;transform:perspective(20px) rotateX(20deg)}
+#s-door.go #doorleaf{transform:rotateY(-52deg)}
+#doorleaf::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,180,90,.45),rgba(255,150,60,.1));opacity:0;transition:opacity 1.9s;pointer-events:none}
+#s-door.go #doorleaf::after{opacity:1}
+#openimg{opacity:0;transition:opacity .9s ease}
+#s-door.lit #openimg{opacity:1}
+#spill{position:absolute;left:36%;top:70%;width:28%;height:20%;background:radial-gradient(closest-side,rgba(255,200,110,.8),transparent);opacity:0;transition:opacity 1.6s ease .2s;mix-blend-mode:screen;pointer-events:none}
+#s-door.go #spill{opacity:1}
+#s-door .pill{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);animation:none}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#fff8e0,#f6c770 60%,#c97a2a);opacity:0;pointer-events:none;z-index:80;transition:opacity .9s ease}
+#flash.on{opacity:1}
+
+/* sala */
+#s-room{padding:0}
+#roomwrap{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#120806}
+#roomwrap::-webkit-scrollbar{display:none}
+#roomstage{position:relative;height:100%;aspect-ratio:1376/768;min-width:100vw;margin:0 auto}
+#roomstage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wincv{position:absolute;left:39.4%;top:29.9%;width:22.7%;height:23.2%;opacity:.8}
+#dustcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;pointer-events:none}
+.daybadge{display:flex;gap:12px;align-items:flex-start}
+.cal{background:linear-gradient(#d8343c,#a8151d);border-radius:10px;width:62px;padding:6px 0 7px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);transform:rotate(-3deg)}
+.cal small{display:block;font-size:.62rem;letter-spacing:.12em;font-weight:600}
+.cal b{display:block;font:600 2.2rem/1 'Playfair Display',serif}
+.ttl h1{margin:0;font:italic 600 2.1rem/1.05 'Playfair Display',serif;color:#fff6e4;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.ttl small{display:block;margin-top:4px;font-size:.9rem;text-shadow:0 2px 6px #000}
+.cnt{background:rgba(20,10,8,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:8px 14px;font-size:.85rem;white-space:nowrap}
+.arrow{position:fixed;top:50%;z-index:6;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(20,10,8,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:1.4rem}
+#prev{left:10px}#next{right:10px}
+@media (max-height:500px){.screen{padding:8px}.letter-txt p{margin:0}.pill{font-size:1.2rem;padding:9px 24px}#btn-letter{margin-top:8px!important}#s-box .pill{margin-top:14px}.ttl h1{font-size:1.4rem}.ttl small{font-size:.75rem}.cal{width:46px;padding:3px 0}.cal b{font-size:1.5rem}.arrow{width:38px;height:38px}}
+@media (min-width:1400px) and (min-height:800px){.pill{font-size:1.9rem;padding:16px 40px}.pill.glass{font-size:1.25rem}.ttl h1{font-size:2.8rem}.ttl small{font-size:1.1rem}.cal{width:74px}.cal b{font-size:2.7rem}.cnt{font-size:1rem}.card{width:min(94vw,560px)}.card p{font-size:1.12rem}}
+@media (max-width:560px){#top{flex-direction:column;gap:8px}.ttl h1{font-size:1.7rem}.cal{width:54px}.cal b{font-size:1.9rem}.cnt{font-size:.75rem;padding:6px 11px}}
+
+.gift{cursor:pointer;outline:none}
+.gift .inner{transform-box:fill-box;transform-origin:50% 100%;transition:filter .4s}
+.gift .spr{filter:url(#warm)}.gift.locked .spr{filter:url(#dim)}
+.gift .inner{transition:transform .25s}.gift:hover .inner{transform:translateY(-4px) scale(1.06)}
+.gift.sock .inner{transform-origin:50% 0}
+.gift.sock.ready .inner{animation:swing 1.6s ease-in-out infinite}
+@keyframes swing{0%,50%,100%{transform:rotate(0)}10%{transform:rotate(9deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(5deg)}40%{transform:rotate(-3deg)}}
+.gift.locked .seal{fill:#8a7a5a}.gift.ready .seal{fill:#c41e24}.gift.done .seal{fill:#2f7a3a}
+.gift.done .inner{animation:hop .6s}@keyframes hop{40%{transform:translateY(-14px) scale(1.08)}}
+.gift.ready .inner{animation:shake 1.4s infinite}
+.gift .halo{opacity:0}
+.gift.ready .halo{opacity:1;animation:halo 1.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.45}}
+@keyframes shake{0%,42%,100%{transform:rotate(0) translateY(0)}5%{transform:rotate(-7deg) translateY(-6px)}10%{transform:rotate(7deg) translateY(-9px)}15%{transform:rotate(-6deg) translateY(-5px)}20%{transform:rotate(5deg) translateY(-2px)}26%{transform:rotate(-3deg)}32%{transform:rotate(2deg)}}
+.gift .lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.gift.done .lid{transform:translate(8px,-14px) rotate(12deg)}
+.gift .tag{font-family:'Playfair Display',serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none}
+
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.3}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .55s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.1,.86) skewX(5deg)}}
+.flick{animation:flick 2.3s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85}30%{opacity:.7}55%{opacity:1}75%{opacity:.78}}
+
+#toast{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,30px);background:rgba(20,8,8,.9);backdrop-filter:blur(6px);border:1px solid var(--gold);color:var(--cream);padding:12px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.35s;text-align:center;max-width:86vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* tarjeta */
+#modal{position:fixed;inset:0;z-index:70;background:rgba(10,3,3,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
+#modal.on{display:flex}
+.card{position:relative;background:linear-gradient(#fffaf0,#f3e3c0);color:var(--ink);width:min(94vw,470px);max-height:88vh;overflow:auto;border-radius:14px;padding:34px 24px 26px;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 7px #fffaf0,inset 0 0 0 8px #c9a24a;animation:pop .6s cubic-bezier(.2,1.25,.3,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg) translateY(60px);opacity:0}}
+.badge{position:absolute;top:10px;left:50%;margin-left:-24px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e04545,#8c0f14);color:#fff;display:grid;place-items:center;font:600 1.4rem 'Playfair Display';border:3px solid var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.card h2{margin:40px 0 8px;font-size:1.9rem;text-align:center;color:var(--red)}
+.card p{margin:.7em 0;line-height:1.6;font-size:1.02rem}
+.card .poem{font-style:italic;text-align:center}
+.card .plan{background:rgba(179,22,28,.08);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-weight:600}
+.card .sign{text-align:right;font-size:1.6rem;color:var(--red);margin-top:12px}
+.slot{margin:14px 0;border:2px dashed #b99a5a;border-radius:12px;padding:18px;text-align:center;color:#7a6440;font-size:.92rem;background:rgba(255,255,255,.45)}
+.slot img{max-width:100%;border-radius:4px;display:block;margin:auto;border:8px solid #fff;border-bottom-width:30px;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(-1.5deg)}
+.slot audio{width:100%}
+.slot.filled{border:0;padding:0;background:none}
+.slot a.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:12px 22px;border-radius:30px;font-weight:600}
+.x{position:absolute;top:8px;right:12px;background:none;font-size:1.8rem;color:#7a6440}
+.close-big{display:block;margin:16px auto 0;background:var(--red);color:#fff;padding:10px 28px;border-radius:30px;font-size:1rem}
+</style>
+</head>
+<body>
+<svg id="gdefs" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<canvas id="snowfx"></canvas>
+<div id="flash"></div>
+
+<!-- 1. CARTA -->
+<section class="screen" id="s-letter">
+  <div class="env-wrap">
+    <div class="env" id="env">
+      <div class="shadow"></div>
+      <div class="back"></div>
+      <div class="paper"><b>Buenos días, amorchiss ☀️</b><span>De parte de Jhorel<br>para Sarita ❤️</span></div>
+      <svg class="pocket" viewBox="0 0 300 200" preserveAspectRatio="none">
+        <defs><linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#d6b97f"/><stop offset="1" stop-color="#e6cd9a"/></linearGradient>
+        <linearGradient id="pr" x1="1" x2="0"><stop offset="0" stop-color="#d0b177"/><stop offset="1" stop-color="#e3c993"/></linearGradient>
+        <linearGradient id="pb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2c690"/><stop offset="1" stop-color="#efdaae"/></linearGradient></defs>
+        <path d="M0 4Q0 0 4 0L150 112 4 200Q0 200 0 196Z" fill="url(#pl)"/>
+        <path d="M300 4Q300 0 296 0L150 112 296 200Q300 200 300 196Z" fill="url(#pr)"/>
+        <path d="M0 196L140 98Q150 92 160 98L300 196Q300 200 296 200H4Q0 200 0 196Z" fill="url(#pb)"/>
+        <path d="M0 196L140 98Q150 92 160 98L300 196" fill="none" stroke="#a9884f" stroke-opacity=".45"/>
+      </svg>
+      <div class="flap"><i class="out"></i><i class="in"></i></div>
+      <div class="seal">❤️</div>
+    </div>
+  </div>
+  <div class="letter-txt">
+    <p class="script" style="font-size:clamp(1.7rem,4.2vh,3rem);color:#ffe9b0">Buenos días, amorchiss</p>
+    <p class="script" style="font-size:clamp(1.3rem,3vh,2.1rem)">De parte de Jhorel para Sarita ❤️</p>
+    <p>Te regalaron un calendario de adviento</p>
+  </div>
+  <button class="pill" id="btn-letter" style="margin-top:22px">Toca para abrir</button>
+</section>
+
+<!-- 2. CAJA -->
+<section class="screen hide" id="s-box" hidden>
+  <svg id="boxsvg" viewBox="0 0 420 330">
+    <defs>
+      <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c22a31"/><stop offset=".55" stop-color="#8e1219"/><stop offset="1" stop-color="#5e0a10"/></linearGradient>
+      <linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c79a48"/><stop offset=".45" stop-color="#fbe9b4"/><stop offset=".6" stop-color="#e7c880"/><stop offset="1" stop-color="#b98c3a"/></linearGradient>
+      <linearGradient id="ribv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a48"/><stop offset=".45" stop-color="#fbe9b4"/><stop offset="1" stop-color="#b98c3a"/></linearGradient>
+      <filter id="velvet"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <radialGradient id="seal" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".6" stop-color="#d4a23a"/><stop offset="1" stop-color="#8a5f10"/></radialGradient>
+    </defs>
+    <rect x="20" y="20" width="380" height="290" rx="22" fill="url(#vel)" stroke="#e5c470" stroke-width="3"/>
+    <rect x="20" y="20" width="380" height="290" rx="22" fill="#000" filter="url(#velvet)"/>
+    <path d="M24 44L210 165 24 286M396 44L210 165 396 286" fill="none" stroke="#e5c470" stroke-width="2.5" opacity=".75"/>
+    <rect x="180" y="18" width="60" height="294" fill="url(#rib)"/>
+    <rect x="18" y="135" width="384" height="58" fill="url(#ribv)"/>
+    <g id="bow">
+      <path d="M210 162C168 96 104 106 114 152 124 196 190 178 210 162Z" fill="url(#rib)" stroke="#9c772a"/>
+      <path d="M210 162C252 96 316 106 306 152 296 196 230 178 210 162Z" fill="url(#rib)" stroke="#9c772a"/>
+      <path d="M150 150C170 140 190 150 205 160M270 150C250 140 230 150 215 160" stroke="#a8812f" fill="none" opacity=".6"/>
+      <path d="M198 172L146 266 188 250 204 194ZM222 172L274 266 232 250 216 194Z" fill="url(#rib)" stroke="#9c772a"/>
+      <g transform="translate(248 82) rotate(28)"><path d="M0 0C20-10 40-5 58 8M0 0C15 8 35 12 55 4M0 0C10-14 22-26 30-40M0 0L-22 -18" stroke="#2d6a35" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-6" r="8" fill="#d62b2b"/><circle cx="10" cy="-14" r="8" fill="#c21f1f"/><circle cx="-2" cy="-7" r="2.5" fill="#fff" opacity=".7"/></g>
+      <circle cx="210" cy="162" r="30" fill="url(#seal)" stroke="#f6dc8a" stroke-width="3"/>
+      <text x="210" y="173" text-anchor="middle" font-size="30" fill="#7a520c">❄</text>
+    </g>
+  </svg>
+  <button class="pill" id="btn-box">🎁 Toca para abrir tu regalo</button>
+</section>
+
+<!-- 3. PUERTA -->
+<section class="screen hide" id="s-door" hidden>
+  <div class="viewport">
+    <div class="stage" id="doorstage">
+      <svg id="doorsvg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="doorhole"><div id="doorleaf"><img src="door-leaf.jpg" alt=""><div class="doorsign"><small>PARA</small><b>Sarita</b></div></div></div>
+      <div id="spill"></div>
+    </div>
+  </div>
+  <button class="pill glass" id="btn-door">Abrir la puerta →</button>
+</section>
+
+<!-- 4. SALA -->
+<section class="screen hide" id="s-room" hidden>
+  <div id="roomwrap">
+    <div id="roomstage">
+      <svg id="roomsvg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice"></svg>
+      <canvas id="wincv"></canvas>
+      <canvas id="dustcv"></canvas>
+    </div>
+  </div>
+  <div id="top">
+    <div class="daybadge"><div class="cal"><small>DÍA</small><b id="dnum">1</b><small>de 24</small></div>
+      <div class="ttl"><h1>Para Sarita</h1><small id="sub">Hoy te espera un regalo</small></div></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+  <button class="arrow" id="prev" aria-label="Anterior">‹</button>
+  <button class="arrow" id="next" aria-label="Siguiente">›</button>
+</section>
+
+<div id="toast"></div>
+<div id="modal"><div class="card" id="card"></div></div>
+
+<script>
+/* ============ CONFIGURACIÓN: fotos, canciones y audios ============
+   PHOTOS: {2:"data:image/jpeg;base64,...", 4:"..."}
+   SONGS:  {1:"https://link-de-la-cancion", 8:"..."}
+   AUDIOS: {7:"data:audio/mp4;base64,...", 15:"..."}                  */
+const PHOTOS = {2:"p/2.jpg", 4:"p/4.jpg"};
+const SONGS  = {1:"https://music.youtube.com/watch?v=TS5ho6FY5KQ", 8:"https://music.youtube.com/watch?v=OUW3R1nYGPE"};
+const AUDIOS = {7:"https://drive.google.com/file/d/1Y9dw3yAboRCx6uKqHk5HwBEjhc8sEssu/view?usp=sharing", 15:"https://drive.google.com/file/d/1dMweQPC0XE6w-8KWpxH0EZI9jO50pUa8/view?usp=sharing"};
+const YEAR = 2026;
+
+const D = {
+1:{title:"Como ya pasó el 1, esta la abrí por ti 💌",body:[
+"Hola amor, hoy empezamos el 1 de diciembre para compartir juntos. Quise abrirlo yo, diciendo algo sencillo: que sea lo que sea que pase, siempre pienso en ti.",
+"Me disculpo por todo. Sé que no soy perfecto y también soy renegón, pero este hombre, así todo ogro, te ama demasiado y jamás te dejará sola. Ahí estaré siempre para ti. Jamás olvides que te amo mucho.",
+"Me tomé toda la madrugada en hacer este detalle: programarlo y hacerlo cien veces mejor cada vez que se me ocurría una mejora. No dormí hoy, porque cuando algo se me mete a la cabeza no se me quita. Y fuera de lo común, me gusta entregarte algo bien hecho en cada detalle, de esos detalles que me nacen cuando pienso en ti cada día.",
+"El día de tu cumpleaños pensé regalarte algo así en un frasco de vidrio con notas, pero esto suena mejor. Al ver tu TikTok decidí hacer algo mejor; no sabía que existían este tipo de calendarios, así que si lo hago, lo hago mejor, porque te lo mereces.",
+"Voy a dejarte algo así cada día, así que ve abriendo desde hoy tu primer regalo. Y para empezar te dedico esta canción:"],song:1},
+2:{title:"Hola, amorchis",body:["Recuerda tomar desayuno. Y antes que nada quiero decirte que cada mañana a tu lado es un recordatorio de lo afortunado que soy.","Quiero que sepas que eres mi primer pensamiento al despertar y el último antes de dormir. Gracias por llenar mis días de luz, por tu paciencia infinita, tu cariño incondicional y por cada una de las risas que me sacas.","Eres mi refugio y mi aventura. Te amo más de lo que las palabras pueden expresar."],photo:1},
+3:{poem:"Hay días en los que el mundo afuera hace demasiado ruido y las preocupaciones pesan más de la cuenta. Entonces recuerdo tu abrazo, amorchis, y entiendo que eres mi refugio, el único lugar donde todo vuelve a estar bien.",plan:"Hoy puedes pedirme un abrazo muy muy largo y salir a comer algo, lo que tú quieras 🤗"},
+4:{poem:"Miro esta foto y no veo solo un momento bonito: veo todo lo que hemos construido paso a paso, sin rendirnos. Pase lo que pase allá afuera, mi Sarita, seguiremos siempre juntos, siempre unidos ante la adversidad.",photo:1},
+5:{poem:"Me enamora tu manera de mirar la vida, esa ternura con la que cuidas cada detalle sin pedir nada a cambio. Tenerte cerca es aprender cada día lo que significa amar de verdad, amorchis.",plan:"Hoy me gustaría saber más de ti: enséñame los fascículos de la Biblia que más te gustan 📖"},
+6:{poem:"El amor verdadero no se mide solo en los días fáciles, sino en la certeza de saber quién te sostiene cuando el camino se inclina. Gracias por ser esa mano firme, porque contigo sé que estaremos siempre juntos, siempre unidos ante la adversidad.",plan:"Por ese motivo me gustaría invitarte al cine y estar juntos todo el día 🎬"},
+7:{poem:"Una semana de diciembre avanza y mi pensamiento favorito sigues siendo tú. Cuando el cansancio llega y las respuestas parecen lejanas, basta con escuchar tu voz para recordar que eres mi refugio.",plan:"Por eso te dejo estas palabras de ánimo:",audio:7},
+8:{poem:"Hay canciones que parecen escritas para contar lo nuestro, para decir en música lo que a veces las palabras no alcanzan. Escúchala pensando en mí, Sarita, porque te amo mucho con demasiado.",song:8},
+9:{poem:"Admiro la fuerza silenciosa que llevas dentro y esa capacidad tuya de iluminar hasta los días más grises. Qué privilegio tan grande poder caminar a tu lado, amorchis.",plan:"Elijamos hoy un recuerdo y compartámoslo 💭"},
+10:{poem:"No necesito promesas imposibles ni un futuro perfecto: me basta con la verdad de tu mirada y la sinceridad de tu abrazo. En ti encontré el hogar que no sabía que estaba buscando, Sarita.",plan:"Por eso hoy hagamos un brindis con unas cocacolitas bien heladas 🥂"},
+11:{poem:"A veces la vida nos pone pruebas para recordarnos lo que realmente importa, y en medio de cualquier tormenta mi única certeza eres tú: siempre juntos, siempre unidos ante la adversidad, sin soltarnos nunca.",plan:"¿Qué te parece si hoy nos tomamos muchas fotos con filtros de TikTok? 📸"},
+12:{poem:"Llegamos a la mitad de este calendario y miro hacia atrás con gratitud. Cada risa compartida, cada charla larga y cada silencio cómodo me confirman que te amo mucho con demasiado, hoy más que ayer.",plan:"Por esa gratitud, hoy vayamos a la iglesia, tú y yo, a darle las gracias a Dios por todo esto 🙏"},
+13:{poem:"Volver a ti después de un día largo se siente como llegar a casa después de un viaje interminable. Gracias por ser esa paz constante, amorchis, porque de verdad eres mi refugio.",plan:"Hoy vamos de paseo, porque es el único día donde te tengo solo para mí 🌿"},
+14:{poem:"Si alguna vez sientes que el peso del día es demasiado, recuerda que no tienes que cargarlo sola. Aquí estoy yo, mi Sarita, para sostenerte como tú me sostienes a mí.",plan:"Por eso hoy puedes pedirme de favor cualquier cosa, amorcitooo 💝"},
+15:{poem:"Hoy no te escribo: hoy te hablo yo.",audio:15},
+16:{poem:"Lo nuestro está hecho de cosas reales: de paciencia cuando hay dudas, de respeto cuando pensamos distinto y de la decisión firme de seguir siempre juntos, siempre unidos ante la adversidad.",plan:"Hoy puedes pedirme un abrazo fuerte fuerteeeeeee 🫂"},
+17:{poem:"Eres esa persona que transforma lo cotidiano en algo extraordinario; un café, una caminata o una simple mirada contigo valen más que cualquier lujo del mundo, Sarita.",plan:"¿Vamos por unas empanaditas? 🥟"},
+18:{poem:"Cuando el miedo intenta aparecer o el futuro parece incierto, cierro los ojos y pienso en tu sonrisa. Ahí recuerdo que eres mi refugio y que contigo nada puede salir mal. 😄"},
+19:{poem:"Celebrar tus logros como si fueran míos y acompañarte en cada paso difícil es mi forma favorita de vivir. Gracias por dejarme ser parte de tu historia, amorchis.",plan:"Recuerda que puedes pedirme ayuda para lo que sea 💪"},
+20:{poem:"Faltan pocos días para que termine esta cuenta regresiva, pero lo que siento por ti no entiende de calendarios ni de fechas. Te amo mucho con demasiado, mi Sarita, hoy y en todos los años que nos esperan.",plan:"Hoy comamos algo ricolino 🍫"},
+21:{poem:"Tu risa tiene el poder de desarmar cualquier tristeza en segundos. Nunca olvides lo valiosa, noble e increíble que eres, ni cuánto ilumina mi vida tenerte cerca, amorchis.",plan:"Si tienes tiempo, podemos pasear y tomarnos unas cocas bien heladas, sin abusar jeje 🥤"},
+22:{poem:"En medio de las luces de diciembre y los deseos de fin de año, mi mayor gratitud no está en ningún regalo material, sino en saber que seguimos siempre juntos, siempre unidos ante la adversidad.",plan:"Por eso hoy quiero solo apachurrarte mucho 🤗"},
+23:{poem:"Mañana es Nochebuena y mi corazón ya se siente completo, porque tenerte en mi vida es la bendición más grande que pude pedir. Gracias por ser mi paz. No olvides que eres más paz que tormenta; sé que ambas van de la mano, pero es decisión tuya llevar una más que la otra, mi Sarita, porque eres mi refugio más verdadero. Siempre estaré ahí.",plan:"¿Vamos por algo dulce? 🍰"},
+24:{title:"¡Feliz Navidad, amorchis! 🎄",poem:"Hoy cerramos este calendario, pero seguimos abriendo miles de días más para amarnos sin medida. Sarita, eres mi refugio, mi alegría y mi hogar; te amo mucho con demasiado, y pase lo que pase, estaremos siempre juntos, siempre, siempre.",plan:"Espero te guste tu regalo: es físico, así que ese es presencial, jeje 🎁"}
+};
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const PREVIEW = location.hash==='#prueba';
+if(location.hash==='#reiniciar'){try{localStorage.removeItem('adv-sarita')}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+let opened=new Set();
+if(!PREVIEW)try{opened=new Set(JSON.parse(localStorage.getItem('adv-sarita')||'[]'))}catch(e){}
+function save(){if(PREVIEW)return;try{localStorage.setItem('adv-sarita',JSON.stringify([...opened]))}catch(e){}}
+function unlocked(d){ if(PREVIEW) return true; return new Date() >= new Date(YEAR,11,d,0,0,0); }
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function show(id){const el=$(id);el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('hide')))}
+function hideScr(id){const el=$(id);el.classList.add('hide');setTimeout(()=>el.hidden=true,1000)}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---------- nieve con profundidad (pantalla completa) ---------- */
+const snow=(()=>{const c=$('#snowfx'),x=c.getContext('2d');let W,H,F=[],on=true;
+  function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+  for(let i=0;i<170;i++){const z=Math.random();F.push({x:Math.random(),y:Math.random(),z,r:.6+z*z*4.2,s:.0006+z*.0022,w:Math.random()*6.28})}
+  (function loop(t){x.clearRect(0,0,W,H);if(on){for(const f of F){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.0004+.0002;if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02;
+    const r=f.r*devicePixelRatio,px=f.x*W,py=f.y*H;const g=x.createRadialGradient(px,py,0,px,py,r*(f.z>.85?2.2:1.3));
+    g.addColorStop(0,`rgba(255,255,255,${.35+f.z*.6})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*(f.z>.85?2.2:1.3),0,6.3);x.fill()}}
+    requestAnimationFrame(loop)})();
+  return {set(v){on=v;c.style.display=v?'block':'none'}}})();
+
+/* ---------- flujo ---------- */
+['bg-door-w.jpg','bg-open-w.jpg','door-inside.jpg','bg-room-w.jpg','door-leaf.jpg',...Array.from({length:24},(_,i)=>`g/${i+1}.png`)].forEach(u=>{const i=new Image();i.src=u});
+$('#env').onclick=$('#btn-letter').onclick=()=>{
+  const env=$('#env'); if(env.classList.contains('s1')) return;
+  $('#btn-letter').style.visibility='hidden';
+  const step=(c,t)=>setTimeout(()=>env.classList.add(c),t);
+  step('s1',0);step('s2',450);step('s3',1150);step('s4',2300);
+  setTimeout(()=>{hideScr('#s-letter');show('#s-box')},4300);
+};
+$('#btn-box').onclick=()=>{ $('#s-box').classList.add('go'); setTimeout(()=>{hideScr('#s-box');show('#s-door')},1100) };
+$('#btn-door').onclick=()=>{
+  const d=$('#s-door'); d.classList.add('go'); $('#btn-door').style.display='none';
+  setTimeout(()=>d.classList.add('lit'),1500);
+  setTimeout(()=>{d.classList.add('zoom')},2300);
+  setTimeout(()=>$('#flash').classList.add('on'),3400);
+  setTimeout(()=>{snow.set(false);d.hidden=true;show('#s-room');centerRoom();$('#flash').classList.remove('on')},4200);
+};
+
+/* ---------- SVG helpers ---------- */
+const LOG=`<linearGradient id="logG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e170a"/><stop offset=".12" stop-color="#6e4122"/><stop offset=".4" stop-color="#a26a3a"/><stop offset=".62" stop-color="#8a5530"/><stop offset=".9" stop-color="#4a2913"/><stop offset="1" stop-color="#22110a"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".003 .18" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 1.8 -.6"/></filter>
+<radialGradient id="bulb"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#fff1b0"/><stop offset=".5" stop-color="#ffc861" stop-opacity=".55"/><stop offset="1" stop-color="#ffa030" stop-opacity="0"/></radialGradient>
+<radialGradient id="warmglow"><stop offset="0" stop-color="#ffc070" stop-opacity=".9"/><stop offset=".4" stop-color="#ff9a3a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a20" stop-opacity="0"/></radialGradient>
+<radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>`;
+function logs(x,y,w,h,lh){let s='';for(let yy=y;yy<y+h;yy+=lh)s+=`<rect x="${x}" y="${yy}" width="${w}" height="${lh+1}" fill="url(#logG)"/>`;return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#grain)" opacity=".7"/>`}
+function garland(d,n,sw){let s=`<path d="${d}" fill="none" stroke="#123a1c" stroke-width="${sw}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#24602f" stroke-width="${sw*.7}" stroke-dasharray="2 3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#3d8a48" stroke-width="${sw*.35}" stroke-dasharray="1 6" stroke-linecap="round"/>`;return s}
+function lightsOnPath(id,n,r){return `<g class="lightsOn" data-path="${id}" data-n="${n}" data-r="${r}"></g>`}
+function placeLights(svg){svg.querySelectorAll('.lightsOn').forEach(g=>{const p=svg.querySelector('#'+g.dataset.path);const L=p.getTotalLength(),n=+g.dataset.n,r=+g.dataset.r;let s='';for(let i=0;i<n;i++){const pt=p.getPointAtLength(L*(i+.5)/n);s+=`<circle class="tw" style="animation-delay:${(i*.37)%2.4}s" cx="${pt.x+(rnd()-.5)*6}" cy="${pt.y+(rnd()-.5)*6}" r="${r}" fill="url(#bulb)"/>`}g.innerHTML=s})}
+function snowTree(cx,by,h){let s=`<rect x="${cx-26}" y="${by-34}" width="52" height="40" rx="5" fill="#6b4a2a"/><path d="M${cx-26} ${by-24}H${cx+26}M${cx-26} ${by-6}H${cx+26}" stroke="#3a2614" stroke-width="3"/>`;
+  for(let i=0;i<5;i++){const y=by-40-i*h/5.6,w=(5-i)*h/9;s+=`<path d="M${cx-w} ${y}Q${cx} ${y-h/4} ${cx} ${y-h/3}Q${cx} ${y-h/4} ${cx+w} ${y}Q${cx} ${y+8} ${cx-w} ${y}Z" fill="#1f5a2c"/><path d="M${cx-w*.9} ${y-3}Q${cx} ${y-h/5} ${cx+w*.9} ${y-3}" fill="none" stroke="#f4f8ff" stroke-width="5" stroke-linecap="round" opacity=".9"/>`}
+  for(let i=0;i<16;i++){const t=rnd(),y=by-40-t*h*.85,w=(1-t)*h/1.9;s+=`<circle class="tw" style="animation-delay:${rnd()*2}s" cx="${cx+(rnd()-.5)*w*1.1}" cy="${y}" r="7" fill="url(#bulb)"/>`}return s}
+
+/* ---------- ESCENA PUERTA ---------- */
+$('#gdefs').innerHTML=`<defs>${LOG}</defs>`;
+(function(){
+  const svg=$('#doorsvg');seed=5;let s=`<image href="bg-door-w.jpg" width="1376" height="768" preserveAspectRatio="none"/><image id="openimg" href="bg-open-w.jpg" width="1376" height="768" preserveAspectRatio="none"/>`;
+  [[548,343],[826,343]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="70" ry="80" fill="url(#warmglow)" class="flick" style="mix-blend-mode:screen"/>`);
+  [[400,378],[975,378],[430,150],[945,150]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="70" ry="60" fill="url(#warmglow)" class="flick" opacity=".35" style="mix-blend-mode:screen;animation-delay:-${(x%7)/3}s"/>`);
+  let pts=[];for(let i=0;i<14;i++)pts.push([603,262+i*21],[775,262+i*21]);for(let i=0;i<9;i++)pts.push([603+i*21.5,262]);
+  for(let i=0;i<16;i++)pts.push([170+i*18,290+i*.6]),pts.push([930+i*18,290-i*.6]);
+  pts.forEach(([x,y],i)=>s+=`<circle class="tw" style="animation-delay:${(i*.53)%2.4}s" cx="${x}" cy="${y}" r="6" fill="url(#bulb)"/>`);
+  s+=`<rect width="1376" height="768" fill="url(#vign)" opacity=".7" pointer-events="none"/>`;
+  svg.innerHTML=s;
+})();
+
+/* ---------- ESCENA SALA ---------- */
+const SIZES={"1":[118,215],"2":[118,215],"3":[115,214],"4":[113,215],"5":[111,113],"6":[101,99],"7":[98,79],"8":[97,96],"9":[162,133],"10":[148,128],"11":[174,116],"12":[138,125],"13":[76,75],"14":[137,125],"15":[128,121],"16":[138,117],"17":[152,120],"18":[120,140],"19":[122,110],"20":[136,125],"21":[136,125],"22":[152,119],"23":[136,123],"24":[147,127]};
+const POS={ // día: [left%, top%, ancho%]
+1:[11,43,3.2],2:[15,44,3.2],3:[19,45,3.2],4:[23,46,3.2],
+5:[36.5,56,4.5],6:[59,56,4.5],7:[41.5,63.6,4.8],8:[52,62.6,5.2],
+9:[22,75,5.5],10:[29,81,6.2],11:[47,73,5.5],12:[38,84,6.8],
+13:[71,69,4.8],14:[77,68.5,5],15:[82,66.8,4.8],16:[86.8,65.8,4.4],
+17:[66,74,5.8],18:[73.5,72.5,6.2],19:[81,74,6],20:[89.5,73,5.8],
+21:[63,80.5,6.8],22:[71,81.5,7.2],23:[79.5,81,7],24:[87.5,80,7.8]};
+function giftSVG(d){const [L,T,Wp]=POS[d],[iw,ih]=SIZES[d],x=L*13.76,y=T*7.68,w=Wp*13.76,h=w*ih/iw,sock=d<=4;
+  const cx=x+w*(sock?.5:.43),cy=y+h*(sock?.2:.62),r=sock?9:Math.max(9,Math.min(13,w*.13));
+  return `<g class="gift${sock?' sock':''}" data-d="${d}" tabindex="0" role="button" aria-label="Regalo ${d}">
+   ${sock?'':`<ellipse cx="${x+w*.45}" cy="${y+h*.97}" rx="${w*.5}" ry="${w*.09}" fill="#000" opacity=".55" filter="url(#shadow)"/>`}
+   <g class="inner"><ellipse class="halo" cx="${x+w/2}" cy="${y+h/2}" rx="${w*.95}" ry="${h*.85}" fill="url(#bulb)" opacity="0" style="mix-blend-mode:screen"/>
+   <image class="spr" href="g/${d}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>
+   <circle class="seal" cx="${cx}" cy="${cy}" r="${r}" fill="#d4a53c" stroke="#fff3c8" stroke-width="1.5"/>
+   <text class="tag" x="${cx}" y="${cy+r*.38}" style="font-size:${r*1.1}px">${d}</text></g></g>`}
+
+(function(){
+  const svg=$('#roomsvg');seed=11;let s=`<defs>
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="warm"><feColorMatrix type="matrix" values=".9 .04 0 0 .01  .02 .8 .02 0 0  0 .02 .66 0 0  0 0 0 1 0"/></filter>
+  <filter id="dim"><feColorMatrix type="matrix" values=".62 .1 .02 0 0  .06 .5 .04 0 0  .03 .06 .38 0 0  0 0 0 1 0"/></filter>
+  <pattern id="pstar" width="16" height="16" patternUnits="userSpaceOnUse"><text x="3" y="12" font-size="9" fill="#f0d27a">★</text></pattern>
+  <pattern id="pstripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".7"/></pattern>
+  <pattern id="pplaid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="4" fill="#1f6a33" opacity=".5"/><rect width="4" height="14" fill="#b3161c" opacity=".4"/></pattern>
+  <linearGradient id="gshine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+  </defs><image href="bg-room-w.jpg" width="1376" height="768" preserveAspectRatio="none"/>`;
+  // luz del fuego y velas
+  s+=`<ellipse cx="250" cy="500" rx="230" ry="170" fill="url(#warmglow)" class="flick" style="mix-blend-mode:screen"/>`;
+  s+=`<ellipse cx="250" cy="480" rx="70" ry="70" fill="url(#bulb)" class="flick" opacity=".55" style="mix-blend-mode:screen;animation-duration:.9s"/>`;
+  [[188,158],[218,170],[333,235],[352,228],[232,535]].forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="16" fill="url(#bulb)" class="flick" style="mix-blend-mode:screen;animation-delay:-${i*.4}s;animation-duration:1.3s"/>`);
+  s+=`<ellipse cx="955" cy="385" rx="90" ry="80" fill="url(#warmglow)" opacity=".5" class="flick" style="mix-blend-mode:screen"/>`;
+  s+=`<circle cx="1118" cy="95" r="34" fill="url(#bulb)" class="flick" style="mix-blend-mode:screen"/>`;
+  // luces del árbol que titilan
+  for(let i=0;i<70;i++){const t=.06+rnd()*.92,y=110+t*490,w=(25+t*165)*.92;s+=`<circle class="tw" style="animation-delay:${rnd()*2.4}s;mix-blend-mode:screen" cx="${1125+(rnd()*2-1)*w}" cy="${y}" r="${4+rnd()*3}" fill="url(#bulb)"/>`}
+  // luces de la guirnalda de la chimenea
+  for(let i=0;i<22;i++)s+=`<circle class="tw" style="animation-delay:${(i*.41)%2.4}s;mix-blend-mode:screen" cx="${10+i*18}" cy="${282+Math.sin(i*.7)*14+i*1.2}" r="5" fill="url(#bulb)"/>`;
+  Object.keys(POS).map(Number).sort((a,b)=>(POS[a][1]+POS[a][2]*(SIZES[a][1]/SIZES[a][0])*1.79)-(POS[b][1]+POS[b][2]*(SIZES[b][1]/SIZES[b][0])*1.79)).forEach(d=>s+=giftSVG(d));
+  s+=`<rect width="1376" height="768" fill="url(#vign)" opacity=".55" pointer-events="none"/>`;
+  svg.innerHTML=s;
+  svg.querySelectorAll('.gift').forEach(g=>{const d=+g.dataset.d;g.addEventListener('click',()=>openGift(d));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openGift(d)})});
+})();
+function box([d,x,y,S]){const p=PALS[(d*5)%PALS.length],h=S*.78,k=S*.28,kv=k*.55,l=x-S/2,r=x+S/2,t=y-h,fs=Math.max(10,S*.24);
+  const pat=p[4]?`<rect x="${l}" y="${t}" width="${S}" height="${h}" fill="url(#p${p[4]})"/>`:'';
+  const lid=`<g class="lid"><path d="M${l-2} ${t}L${l-2+k} ${t-kv}H${r+2+k}L${r+2} ${t}Z" fill="${p[2]}"/><rect x="${l-2}" y="${t}" width="${S+4}" height="${h*.2}" fill="${p[0]}" stroke="#0003"/><path d="M${r+2} ${t}L${r+2+k} ${t-kv}V${t-kv+h*.2}L${r+2} ${t+h*.2}Z" fill="${p[1]}"/>
+   <rect x="${x-S*.07}" y="${t}" width="${S*.14}" height="${h*.2}" fill="${p[3]}"/><path d="M${x-S*.07} ${t}L${x-S*.07+k} ${t-kv}H${x+S*.07+k}L${x+S*.07} ${t}Z" fill="${p[3]}" opacity=".9"/>
+   <path d="M${l} ${t-kv/2}H${r+k}" stroke="${p[3]}" stroke-width="${S*.1}" opacity=".85"/>
+   <g transform="translate(${x+k/2} ${t-kv/2})"><path d="M0 0C${-S*.4} ${-S*.42} ${-S*.52} ${-S*.05} 0 0ZM0 0C${S*.4} ${-S*.42} ${S*.52} ${-S*.05} 0 0Z" fill="${p[3]}" stroke="#0004"/><path d="M0 0L${-S*.22} ${S*.16}M0 0L${S*.2} ${S*.18}" stroke="${p[3]}" stroke-width="${S*.07}" stroke-linecap="round"/><circle r="${S*.06}" fill="${p[3]}" stroke="#0004"/></g></g>`;
+  return `<g class="gift" data-d="${d}" tabindex="0" role="button" aria-label="Regalo ${d}">
+   <ellipse cx="${x+k/2}" cy="${y+1}" rx="${S*.72}" ry="${S*.13}" fill="#000" opacity=".6" filter="url(#shadow)"/>
+   <g class="inner"><ellipse class="halo" cx="${x}" cy="${t+h/2}" rx="${S}" ry="${S}" fill="url(#bulb)" opacity="0"/>
+   <rect x="${l}" y="${t}" width="${S}" height="${h}" fill="${p[0]}"/>${pat}
+   <path d="M${r} ${t}L${r+k} ${t-kv}V${y-kv}L${r} ${y}Z" fill="${p[1]}"/>
+   <rect x="${l}" y="${t}" width="${S}" height="${h}" fill="url(#gshine)"/>
+   <rect x="${x-S*.07}" y="${t}" width="${S*.14}" height="${h}" fill="${p[3]}"/><path d="M${r} ${t+h*.5}L${r+k} ${t+h*.5-kv}" stroke="${p[3]}" stroke-width="${S*.12}"/>
+   <rect x="${l}" y="${t}" width="${S}" height="${h}" fill="#ff9a40" opacity=".08"/>
+   ${lid}
+   <rect class="tagbg" x="${x-fs*1.05}" y="${y-h*.42-fs*.8}" width="${fs*2.1}" height="${fs*1.6}" rx="3" fill="#fffaf0" stroke="#0003"/>
+   <text class="tag" style="font-size:${fs}px" x="${x}" y="${y-h*.42+fs*.35}">${d}</text></g></g>`}
+function sock([d,x,y]){const c=[['#b81c22','#fff'],['#efe7da','#b81c22'],['#1d6330','#efe7da'],['#b81c22','#efe7da']][[1,6,13,20].indexOf(d)];const s=.78,top=y-110*s;
+  return `<g class="gift" data-d="${d}" tabindex="0" role="button" aria-label="Regalo ${d}"><path d="M${x} ${top-26}V${top}" stroke="#7a1b1b" stroke-width="2"/>
+  <g class="inner" style="transform-origin:50% 0"><ellipse class="halo" cx="${x}" cy="${y-45}" rx="55" ry="62" fill="url(#bulb)" opacity="0"/>
+  <g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">
+  <path d="M${x-24} ${y-110}V${y-40}Q${x-24} ${y} ${x+12} ${y}H${x+34}Q${x+54} ${y-4} ${x+50} ${y-24}Q${x+44} ${y-40} ${x+22} ${y-46}V${y-110}Z" fill="${c[0]}" stroke="#0005" stroke-width="2"/>
+  <path d="M${x-24} ${y-110}V${y-40}Q${x-24} ${y} ${x+12} ${y}H${x+34}Q${x+54} ${y-4} ${x+50} ${y-24}Q${x+44} ${y-40} ${x+22} ${y-46}V${y-110}Z" fill="url(#gshine)"/>
+  <path d="M${x-24} ${y-80}H${x+22}M${x-24} ${y-60}H${x+22}" stroke="${c[1]}" stroke-width="5" opacity=".7" stroke-dasharray="6 4"/>
+  <rect x="${x-30}" y="${y-126}" width="58" height="24" rx="8" fill="#fbf6ec" stroke="#0003"/>
+  <rect class="tagbg" x="${x-15}" y="${y-121}" width="30" height="16" rx="3" fill="#fffaf0"/><text class="tag" x="${x-1}" y="${y-108}">${d}</text></g></g></g>`}
+
+/* nieve en la ventana */
+(function(){const c=$('#wincv'),x=c.getContext('2d');let W,H,F=[];
+  function rs(){const r=c.getBoundingClientRect();W=c.width=Math.max(1,r.width*devicePixelRatio);H=c.height=Math.max(1,r.height*devicePixelRatio)}
+  for(let i=0;i<90;i++)F.push({x:Math.random(),y:Math.random(),z:Math.random(),w:Math.random()*6});
+  (function loop(){if(!$('#s-room').hidden){if(!W||W<2)rs();x.clearRect(0,0,W,H);
+    for(const f of F){f.y+=.0015+f.z*.004;f.w+=.02;f.x+=Math.sin(f.w)*.001;if(f.y>1){f.y=0;f.x=Math.random()}x.fillStyle=`rgba(255,255,255,${.4+f.z*.6})`;x.beginPath();x.arc(f.x*W,f.y*H,(0.6+f.z*1.8)*devicePixelRatio*(W/300),0,6.3);x.fill()}
+    }
+    requestAnimationFrame(loop)})();addEventListener('resize',rs);window.rsWin=rs;})();
+/* polvo dorado flotando */
+(function(){const c=$('#dustcv'),x=c.getContext('2d');let W,H,P=[];
+  function rs(){const r=c.getBoundingClientRect();W=c.width=Math.max(1,r.width);H=c.height=Math.max(1,r.height)}
+  for(let i=0;i<55;i++)P.push({x:Math.random(),y:Math.random(),v:.0002+Math.random()*.0005,r:.8+Math.random()*2.2,p:Math.random()*6});
+  (function loop(){if(!$('#s-room').hidden){if(!W||W<2)rs();x.clearRect(0,0,W,H);for(const q of P){q.y-=q.v;q.p+=.02;if(q.y<0)q.y=1;const a=.25+.35*Math.sin(q.p);x.fillStyle=`rgba(255,214,140,${a})`;x.beginPath();x.arc((q.x+Math.sin(q.p)*.004)*W,q.y*H,q.r,0,6.3);x.fill()}}requestAnimationFrame(loop)})();
+  addEventListener('resize',rs);window.rsDust=rs;})();
+
+/* navegación sala */
+const wrap=$('#roomwrap');
+function centerRoom(){requestAnimationFrame(()=>{window.rsWin&&rsWin();window.rsDust&&rsDust();const first=document.querySelector('.gift.ready');
+  let target=(wrap.scrollWidth-wrap.clientWidth)/2;
+  if(first){const b=first.getBoundingClientRect();target=wrap.scrollLeft+b.left+b.width/2-wrap.clientWidth/2}
+  wrap.scrollTo({left:target,behavior:'smooth'})})}
+$('#prev').onclick=()=>wrap.scrollBy({left:-wrap.clientWidth*.6,behavior:'smooth'});
+$('#next').onclick=()=>wrap.scrollBy({left:wrap.clientWidth*.6,behavior:'smooth'});
+addEventListener('keydown',e=>{if($('#modal').classList.contains('on'))return;if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()});
+function arrows(){const m=wrap.scrollWidth-wrap.clientWidth;$('#prev').style.display=m>4&&wrap.scrollLeft>4?'block':'none';$('#next').style.display=m>4&&wrap.scrollLeft<m-4?'block':'none'}
+wrap.addEventListener('scroll',arrows);addEventListener('resize',arrows);
+
+function refresh(){
+  const now=new Date();
+  document.querySelectorAll('.gift').forEach(g=>{const d=+g.dataset.d,u=unlocked(d),o=opened.has(d);
+    g.classList.toggle('locked',!u);g.classList.toggle('ready',u&&!o);g.classList.toggle('done',o);
+    g.classList.toggle('today',!PREVIEW&&now.getFullYear()===YEAR&&now.getMonth()===11&&now.getDate()===d)});
+  const today=Math.min(24,Math.max(1,now.getMonth()===11&&now.getFullYear()===YEAR?now.getDate():(now<new Date(YEAR,11,1)?1:24)));
+  $('#dnum').textContent=today;
+  const ready=document.querySelectorAll('.gift.ready').length;
+  $('#sub').textContent=PREVIEW?'Modo prueba':(ready?(ready>1?`Tienes ${ready} regalos esperándote`:'Hoy te espera un regalo'):'Vuelve mañana por otro regalo ❤️');
+  $('#cnt').textContent=`${opened.size} de 24 abiertos`;arrows();
+}
+refresh();setInterval(refresh,60000);
+
+/* abrir regalo */
+function openGift(d){
+  if(!unlocked(d)){toast(`Este regalo se abre el ${d} de diciembre 🎁`);return}
+  const x=D[d];let h=`<div class="badge">${d}</div><button class="x" aria-label="Cerrar">×</button>`;
+  h+=`<h2 class="script">${x.title||'Día '+d}</h2>`;
+  if(x.body)x.body.forEach(p=>h+=`<p>${p}</p>`);
+  if(x.poem)h+=`<p class="poem">${x.poem}</p>`;
+  if(x.plan)h+=`<p class="plan">${x.plan}</p>`;
+  if(x.photo){const u=PHOTOS[d];h+=u?`<div class="slot filled"><img src="${u}" alt=""></div>`:`<div class="slot">📷 Aquí irá una foto de ustedes</div>`}
+  if(x.song){const u=SONGS[d];h+=u?(/^https?:/.test(u)?`<div class="slot filled"><a class="btn" href="${u}" target="_blank" rel="noopener">▶ Escuchar la canción en YouTube Music</a></div>`:`<div class="slot filled"><audio controls src="${u}"></audio></div>`):`<div class="slot">🎵 Aquí irá la canción que Jhorel te dedica</div>`}
+  if(x.audio){const u=AUDIOS[d];h+=u?(/^https?:/.test(u)?`<div class="slot filled"><a class="btn" href="${u}" target="_blank" rel="noopener">🎙️ Escuchar el mensaje de Jhorel</a></div>`:`<div class="slot filled"><audio controls src="${u}"></audio></div>`):`<div class="slot">🎙️ Aquí irá un mensaje de voz de Jhorel</div>`}
+  h+=`<div class="sign script">— Jhorel ❤️</div><button class="close-big">Cerrar</button>`;
+  const g=document.querySelector(`.gift[data-d="${d}"]`);g.classList.remove('ready');g.classList.add('done');
+  setTimeout(()=>{$('#card').innerHTML=h;$('#modal').classList.add('on');
+    const close=()=>{$('#modal').classList.remove('on');$('#card').querySelectorAll('audio').forEach(a=>a.pause())};
+    $('#card .x').onclick=$('#card .close-big').onclick=close;
+    $('#modal').onclick=e=>{if(e.target.id==='modal')close()};},450);
+  opened.add(d);save();setTimeout(refresh,500);
+}
+</script>
+</body>
+</html>
