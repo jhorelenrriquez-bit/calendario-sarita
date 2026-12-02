@@ -29,12 +29,12 @@ button{font-family:inherit;cursor:pointer;border:0}
 .env:hover{transform:translateY(-4px) rotate(-1deg)}
 .env .shadow{position:absolute;left:6%;right:6%;bottom:-9%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);transition:opacity .8s}
 .env .back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(#b8945a,#d9bb83);box-shadow:inset 0 10px 25px rgba(0,0,0,.35);transition:transform 1s cubic-bezier(.5,0,.6,1),opacity 1s}
-.env .paper{position:absolute;left:6%;right:6%;top:7%;height:86%;z-index:2;background:linear-gradient(#fffdf7,#f7ecd4);border-radius:4px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform 1s cubic-bezier(.35,1.15,.45,1)}
+.env .paper{position:absolute;left:6%;right:6%;top:12%;height:86%;z-index:2;background:linear-gradient(#fffdf7,#f7ecd4);border-radius:4px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14%!important;text-align:center;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform 1s cubic-bezier(.35,1.15,.45,1)}
 .env .paper::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(120,90,40,.25),transparent)}
 .env .paper b{font-size:clamp(1.2rem,min(5.5vw,4.6vh),2.8rem);line-height:1.1;font-family:'Dancing Script',cursive;color:var(--red)}
 .env .paper span{font-size:clamp(.75rem,min(2.6vw,2.1vh),1.3rem);margin-top:6px}
 .env .pocket{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.15));transition:transform 1s cubic-bezier(.5,0,.6,1),opacity 1s}
-.env .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,0,.3,1)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,0,.3,1),z-index 0s}
 .env .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,54% 92%,50% 100%,46% 92%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .env .flap .out{background:linear-gradient(#c9a764,#e0c48c);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
 .env .flap .in{background:linear-gradient(#a88449,#c8a96f);transform:rotateX(180deg)}
@@ -44,10 +44,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 .env.s1 .seal{background:transparent;box-shadow:none;font-size:0}
 .env.s1 .seal::before{transform:translate(-14px,10px) rotate(-25deg);opacity:0;transition:transform .5s,opacity .5s .2s}
 .env.s1 .seal::after{transform:translate(14px,12px) rotate(25deg);opacity:0;transition:transform .5s,opacity .5s .2s}
-.env.s2 .flap{transform:rotateX(180deg)}
-.env.s3 .flap{z-index:1}
-.env.s3 .paper{transform:translateY(-78%)}
-.env.s4 .paper{z-index:6;transform:translateY(-12%) scale(1.22)}
+.env.s2 .flap{transform:rotateX(180deg);transition:transform .8s cubic-bezier(.45,0,.3,1),z-index 0s .38s;z-index:1}
+.env.s3 .paper{transform:translateY(-58%)}
+.env.s4 .paper{z-index:6;transform:translateY(-30%) scale(1.2)}
 .env.s4 .back,.env.s4 .pocket,.env.s4 .flap{transform:translateY(80%) rotateX(0);opacity:0}
 .env.s4 .flap{transform:translateY(80%) rotateX(180deg)}
 .env.s4 .shadow{opacity:0}
@@ -331,7 +330,7 @@ $('#env').onclick=$('#btn-letter').onclick=()=>{
   const env=$('#env'); if(env.classList.contains('s1')) return;
   $('#btn-letter').style.visibility='hidden';
   const step=(c,t)=>setTimeout(()=>env.classList.add(c),t);
-  step('s1',0);step('s2',450);step('s3',1150);step('s4',2300);
+  step('s1',0);step('s2',450);step('s3',1100);step('s4',2300);
   setTimeout(()=>{hideScr('#s-letter');show('#s-box')},4300);
 };
 $('#btn-box').onclick=()=>{ $('#s-box').classList.add('go'); setTimeout(()=>{hideScr('#s-box');show('#s-door')},1100) };
